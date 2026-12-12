@@ -1,4 +1,4 @@
-# mem
+# MeM — local file-content search
 
 **Find files by what you remember, not what they're named.**
 
@@ -6,14 +6,13 @@
 [![Go](https://img.shields.io/badge/go-1.27%2B-00ADD8?logo=go)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
-> **"Information You Have, But Can't Find When You Need It"**
-
-You know the document exists. You know roughly what it says. You have no idea
-what it's called or which folder it ended up in.
-
 `mem` indexes a folder, reads the text *inside* the files, and lets you search
 by memory instead of by filename. Local-first: one SQLite file, no server, no
 network calls, no AI API.
+
+[Quick start](#install) · [Commands](#commands) ·
+[Terminal interface](#terminal-interface) · [Limitations](#limitations) ·
+[Tutorial](docs/TUTORIAL.md)
 
 ```console
 $ mem search "the PDF about Linux process scheduling"
@@ -38,14 +37,18 @@ Understood as:
 
 ## Install
 
-Requires Go 1.27+ and nothing else running. SQLite is pure Go, so there is no
+Requires Go 1.27.1+ (see [go.mod](go.mod)) and nothing else running. SQLite is pure Go, so there is no
 cgo and no database to install.
 
 ```bash
-git clone git@github.com:Kaiser879/MeM.git
+git clone https://github.com/Kaiser879/MeM.git
 cd MeM
 go build -o mem .
+./mem help
 ```
+
+The examples below use `mem`; use `./mem` when running the binary from this
+directory without adding it to your `PATH`.
 
 Optional system tools are detected at runtime: `pdftotext` (better PDF text)
 and `tesseract` (OCR for images). Without them the tool still works.
@@ -125,8 +128,9 @@ $ mem ui
   second confirmation. Nothing is ever moved, deleted or overwritten.
 - **Stats** (`s`) — totals and the category/type breakdown.
 
-The interface only ever reads. A search and a scan write nothing, and organize
-stays a preview until you press `a`. It runs in the alternate screen and
+Search reads the local index; scanning updates the index without changing
+source files. Organize stays a preview until you press `a` and confirm the
+copy operation. The interface runs in the alternate screen and
 restores your terminal on exit. The look is deliberately flat — one warm accent
 on plain text, with structure carried by an indented gutter — and it adapts to
 light and dark terminals. With `NO_COLOR` set, or on a `TERM=dumb` terminal, it
