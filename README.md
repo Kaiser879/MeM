@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme-banner.gif" alt="mem: indexing a folder of 1,284 files, then finding l.pdf by what is inside it instead of its name" width="960">
+</p>
+
 # MeM — local file-content search
 
 **Find files by what you remember, not what they're named.**
